@@ -19,12 +19,7 @@ const DashboardLayout = ({ children }: DashboardLayoutProps) => {
       <main className="lg:pl-64">
         {/* Header with notification bell and theme toggle */}
         <header className="bg-card border-b border-border px-6 py-3 lg:px-8">
-          <div className="flex justify-between items-center">
-            <img
-              src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExYmIzeng0Z2NnbzhjdWd5YnZscncxdHBybjVxcHEzcnNyODVkdHB1diZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/8VlHDlVE7XFkmhSJzZ/giphy.gif"
-              alt="Animated GIF"
-              className="w-59 h-12 rounded"
-            />
+          <div className="flex justify-end items-center">
             <div className="flex gap-2">
               <Button
                 variant="ghost"
