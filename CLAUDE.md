@@ -16,7 +16,12 @@ Frontend (run from repo root):
 Backend (`backend/`, separate `package.json` and `node_modules`):
 - `npm start` (from `backend/`) runs `node server.js` on `PORT` (default 5000).
 
-There is no test suite. The backend `npm test` is a placeholder that exits with an error. The `backend/test*.js` files and other top-level scripts (`seedAdmin.js`, `createUser.js`, `migrateRoles.js`, `changeAdminPassword.js`, `generate_keys.js` for VAPID keys, etc.) are standalone one-off Node scripts you run with `node <file>`.
+Tests (Vitest):
+- Frontend: `npm test` (or `npm run test:watch`) from the repo root. jsdom + React Testing Library; tests live next to the code as `src/**/*.test.{ts,tsx}`, setup in `src/test/setup.ts`.
+- Backend: `npm test` from `backend/`. Supertest against routers mounted by `tests/helpers/app.js` (never `server.js`, which connects to the real DB and listens), on an in-memory MongoDB from `mongodb-memory-server` (first run downloads a mongod binary). `tests/setup.js` mocks `server.js` (Socket.IO) and the logger.
+- `it.fails(...)` tests document known bugs: they pass while the bug exists. When you fix one, change it to `it(...)`.
+
+The `backend/test*.js` files and other top-level scripts (`seedAdmin.js`, `createUser.js`, `migrateRoles.js`, `changeAdminPassword.js`, `generate_keys.js` for VAPID keys, etc.) are standalone one-off Node scripts you run with `node <file>`.
 
 ## Environment
 

@@ -1,0 +1,237 @@
+/* @tailwindcss */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+
+    --background: 0 0% 100%;
+    --foreground: 224 71% 4%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 224 71% 4%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71% 4%;
+
+    --primary: 220 90% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 9% 46%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 220 90% 95%;
+    --accent-foreground: 220 90% 56%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 220 90% 56%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+
+    /* AI Personality Variables */
+    --ai-primary: #4f46e5;
+    --ai-secondary: #0f172a;
+    --ai-intensity: 1;
+  }
+
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 0 0% 100%;
+
+    --card: 224 65% 7%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 224 65% 7%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 220 90% 56%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 17% 17%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 17% 17%;
+    --muted-foreground: 220 9% 65%;
+
+    --accent: 220 50% 20%;
+    --accent-foreground: 220 90% 80%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 220 17% 17%;
+    --input: 220 17% 17%;
+    --ring: 220 90% 56%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+}
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.animate-pulse { animation: pulse 1.5s ease-in-out infinite; }
+
+.transition-opacity { transition: opacity 0.8s ease-in-out; }
+
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 10px rgba(34, 211, 238, 0.6); }
+  50% { box-shadow: 0 0 20px rgba(34, 211, 238, 1); }
+}
+
+.success-glow {
+  animation: glowPulse 1.5s ease-in-out infinite;
+}
+
+.fade-out {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: all 0.8s ease-in-out;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+.error-shake {
+  animation: shake 0.4s ease-in-out;
+}
+
+@keyframes bgMorph {
+  0% {
+    background: linear-gradient(135deg, var(--ai-primary, #4f46e5) 0%, var(--ai-secondary, #0f172a) 100%);
+    filter: brightness(var(--ai-intensity, 1));
+  }
+  50% {
+    background: linear-gradient(225deg, var(--ai-primary, #4f46e5) 30%, var(--ai-secondary, #0f172a) 70%);
+    filter: brightness(calc(var(--ai-intensity, 1) * 1.1));
+  }
+  100% {
+    background: linear-gradient(315deg, var(--ai-primary, #4f46e5) 0%, var(--ai-secondary, #0f172a) 100%);
+    filter: brightness(var(--ai-intensity, 1));
+  }
+}
+
+.bg-morph {
+  animation: bgMorph 3s ease-in-out infinite;
+}
+
+@keyframes cameraZoom {
+  0% { transform: scale(1) perspective(1000px) rotateY(0deg); }
+  50% { transform: scale(1.05) perspective(1000px) rotateY(2deg); }
+  100% { transform: scale(1.1) perspective(1000px) rotateY(0deg); }
+}
+
+.camera-zoom {
+  animation: cameraZoom 2s ease-in-out;
+}
+
+@keyframes successGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(34, 197, 94, 0.6); }
+  50% { box-shadow: 0 0 40px rgba(34, 197, 94, 1); }
+}
+
+.success-glow {
+  animation: successGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes errorPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.6); }
+  50% { box-shadow: 0 0 40px rgba(239, 68, 68, 1); }
+}
+
+.error-pulse {
+  animation: errorPulse 1.5s ease-in-out infinite;
+}
+
+/* Handsontable Dark Mode Styles */
+.dark .handsontable {
+  --htBorderColor: hsl(var(--border));
+  --htBackgroundColor: hsl(var(--background));
+  --htColor: hsl(var(--foreground));
+  --htHeaderBackgroundColor: hsl(var(--muted));
+  --htHeaderColor: hsl(var(--muted-foreground));
+  --htRowHeaderBackgroundColor: hsl(var(--muted));
+  --htRowHeaderColor: hsl(var(--muted-foreground));
+  --htColumnHeaderBackgroundColor: hsl(var(--muted));
+  --htColumnHeaderColor: hsl(var(--muted-foreground));
+  --htActiveHeaderBackgroundColor: hsl(var(--accent));
+  --htActiveHeaderColor: hsl(var(--accent-foreground));
+  --htSelectionBackgroundColor: hsl(var(--accent));
+  --htSelectionColor: hsl(var(--accent-foreground));
+  --htHoverBackgroundColor: hsl(var(--muted));
+  --htHoverColor: hsl(var(--muted-foreground));
+  --htCellBackgroundColor: hsl(var(--background));
+  --htCellColor: hsl(var(--foreground));
+  --htInputBackgroundColor: hsl(var(--input));
+  --htInputColor: hsl(var(--foreground));
+  --htDropdownBackgroundColor: hsl(var(--popover));
+  --htDropdownColor: hsl(var(--popover-foreground));
+  --htDropdownBorderColor: hsl(var(--border));
+  --htContextMenuBackgroundColor: hsl(var(--popover));
+  --htContextMenuColor: hsl(var(--popover-foreground));
+  --htContextMenuBorderColor: hsl(var(--border));
+  --htFilterBackgroundColor: hsl(var(--popover));
+  --htFilterColor: hsl(var(--popover-foreground));
+  --htFilterBorderColor: hsl(var(--border));
+}
